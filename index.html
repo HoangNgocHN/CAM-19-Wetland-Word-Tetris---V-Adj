@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Tetris - Unit 9 Social Issues</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       START SCREEN
+       ════════════════════════════════ -->
+  <div id="start-screen">
+    <div class="tetris-icon">&#129513;</div>
+    <h1>Word Tetris</h1>
+    <p class="subtitle">Unit 9 - Social Issues | Gap-Fill</p>
+    <div class="start-info">
+      <h3>How to Play</h3>
+      <ul>
+        <li>Read the sentence with a blank at the bottom</li>
+        <li>Word blocks fall from above — click the correct word!</li>
+        <li>Click the wrong block = it breaks, but you keep going</li>
+        <li>Miss all blocks = the word comes back later</li>
+        <li>Speed increases as you progress</li>
+        <li>Complete all 14 sentences to win!</li>
+      </ul>
+    </div>
+    <button class="btn" onclick="startGame()">Start Dropping</button>
+  </div>
+
+  <!-- ════════════════════════════════
+       GAME SCREEN
+       ════════════════════════════════ -->
+  <div id="game-screen">
+    <div class="game-container">
+
+      <!-- Top bar -->
+      <div class="top-bar">
+        <div class="score-display">
+          <span class="score-label">Progress</span>
+          <span class="score-value" id="progress-label">0 / 14</span>
+        </div>
+        <div class="progress-label" id="mistakes-label">Mistakes: 0</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <!-- Two-column layout -->
+      <div class="game-layout">
+
+        <!-- LEFT: Drop zone + Sentence (full height) -->
+        <div class="left-panel">
+          <div class="drop-zone" id="drop-zone"></div>
+          <div class="sentence-area">
+            <div class="sentence-hint">Fill in the blank</div>
+            <div class="sentence-text" id="sentence-text"></div>
+            <div class="sentence-def" id="sentence-def"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Feedback + Next -->
+        <div class="right-panel">
+          <div class="feedback" id="feedback"></div>
+          <button class="next-btn" id="next-btn" onclick="nextRound()">Next</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       END SCREEN
+       ════════════════════════════════ -->
+  <div id="end-screen">
+    <div class="end-card">
+      <div class="trophy" id="end-emoji">&#127942;</div>
+      <h2>All Words Placed!</h2>
+      <p class="end-sub">You filled in all 14 sentences. Great job!</p>
+
+      <div class="end-stats">
+        <div class="end-stat">
+          <div class="stat-num" id="final-completed">14</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="end-stat">
+          <div class="stat-num" id="final-mistakes">0</div>
+          <div class="stat-label">Mistakes</div>
+        </div>
+        <div class="end-stat">
+          <div class="stat-num" id="final-accuracy">100%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+      </div>
+
+      <div class="vocab-review">
+        <h4>Vocabulary Review</h4>
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>Word</th>
+              <th>Meaning</th>
+              <th>Sentence</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+
+      <button class="btn" onclick="startGame()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════ -->
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+
+</body>
+</html>
